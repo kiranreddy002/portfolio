@@ -12,8 +12,8 @@ export function Experience() {
         </Reveal>
 
         <ol className="relative mt-12 space-y-10 border-l-2 border-slate-200 pl-8 dark:border-ink-line sm:ml-4">
-          {items.map((e, i) => (
-            <Reveal as="li" key={e.title} delay={i * 100} className="relative">
+          {items.map((e) => (
+            <Reveal as="li" key={e.title} motion="left" className="relative">
               <span className="absolute -left-[41px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-brand bg-slate-50 dark:bg-ink" aria-hidden>
                 <span className="h-1.5 w-1.5 rounded-full bg-brand" />
               </span>

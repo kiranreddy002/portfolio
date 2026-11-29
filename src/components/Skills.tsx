@@ -1,6 +1,6 @@
 import { Monitor, Server, Wrench } from 'lucide-react';
 import { skillGroups } from '@/data/profile';
-import { Reveal } from './Reveal';
+import { motionForColumn, Reveal } from './Reveal';
 
 const ICONS = [Monitor, Server, Wrench];
 
@@ -20,7 +20,7 @@ export function Skills() {
           {skillGroups.map((g, i) => {
             const Icon = ICONS[i % ICONS.length];
             return (
-              <Reveal key={g.title} delay={i * 100} className="card p-7">
+              <Reveal key={g.title} motion={motionForColumn(i)} className="card p-7">
                 <div className="flex items-center gap-3">
                   <Icon className="h-5 w-5 text-brand-deep dark:text-brand" />
                   <h3 className="text-lg font-semibold">{g.title}</h3>

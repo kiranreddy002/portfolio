@@ -1,4 +1,5 @@
-import { ArrowRight, Download, MapPin } from 'lucide-react';
+import { ArrowRight, ChevronsDown, Download, MapPin } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { isSet, profile } from '@/data/profile';
 
 /** A little code card beside the photo – a developer's way of saying hello. */
@@ -31,12 +32,36 @@ function CodeCard() {
 }
 
 export function Hero() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  // As you scroll away, the intro tilts back into the distance (3D) and fades.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.9)));
+      el.style.transform = p ? `perspective(1400px) rotateX(${p * 18}deg) scale(${1 - p * 0.1})` : '';
+      el.style.opacity = String(1 - p * 0.75);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
   return (
     <section id="home" className="relative overflow-hidden pb-24 pt-32 sm:pt-40">
       <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-brand/20 blur-3xl dark:bg-brand/10" aria-hidden />
 
-      <div className="container-x relative grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr]">
+      <div ref={ref} className="container-x relative grid origin-top items-center gap-16 will-change-transform lg:grid-cols-[1.15fr_0.85fr]">
         <div>
           {profile.available && (
             <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-300">
@@ -89,6 +114,10 @@ export function Hero() {
           <CodeCard />
         </div>
       </div>
+      <a href="#skills" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-medium uppercase tracking-[0.2em] text-slate-500 transition hover:text-brand-deep dark:text-slate-400 dark:hover:text-brand sm:flex">
+        Scroll to explore
+        <ChevronsDown className="nudge h-5 w-5" />
+      </a>
     </section>
   );
 }

@@ -2,7 +2,7 @@ import { Code2, Mail, Phone, Trophy } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { contact, isSet, links } from '@/data/profile';
 import { GitHubIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from './BrandIcons';
-import { Reveal } from './Reveal';
+import { motionForColumn, Reveal } from './Reveal';
 
 type Item = { label: string; value: string; href: string; Icon: ComponentType<{ className?: string }>; external?: boolean };
 
@@ -32,7 +32,7 @@ export function Contact() {
   return (
     <section id="contact" className="section bg-white dark:bg-ink-soft/40">
       <div className="container-x">
-        <Reveal className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-center sm:px-12 sm:py-20">
+        <Reveal motion="zoom" className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-center sm:px-12 sm:py-20">
           <div className="pointer-events-none absolute -top-32 left-1/2 h-72 w-[600px] -translate-x-1/2 rounded-full bg-brand/25 blur-3xl" aria-hidden />
           <p className="eyebrow relative justify-center !text-brand">Contact</p>
           <h2 className="relative mx-auto mt-3 max-w-2xl text-3xl font-bold tracking-tight !text-white sm:text-5xl">Have a website in mind? Let&apos;s build it.</h2>
@@ -47,7 +47,7 @@ export function Contact() {
         {items.length > 0 && (
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {items.map(({ label, value, href, Icon, external }, i) => (
-              <Reveal as="li" key={label} delay={i * 60}>
+              <Reveal as="li" key={label} motion={motionForColumn(i)}>
                 <a
                   href={href}
                   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
