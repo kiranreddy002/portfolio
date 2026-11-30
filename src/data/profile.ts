@@ -18,7 +18,8 @@ export const profile = {
   /** The menu-bar logo text in two colours: [plain part, coloured part], shown with a space between. */
   wordmark: ['Webworks', 'Digital'],
   initials: 'WD',
-  role: 'Websites & Digital Marketing',
+  /** Your personal title, shown under "Hi, I'm …" in the hero. */
+  title: 'Full-Stack Developer & UI/UX Designer',
   headline: 'Websites and marketing that bring in real enquiries.',
   intro:
     'I design and build complete websites end to end – the look and feel, the frontend, the backend, the admin panel and the launch – ' +

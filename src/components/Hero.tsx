@@ -74,9 +74,13 @@ export function Hero() {
             </p>
           )}
           <h1 className="text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-            Websites by <span className="bg-gradient-to-r from-brand-deep via-brand to-sky-400 bg-clip-text text-transparent">{profile.studio}</span>
+            Hi, I&apos;m <span className="bg-gradient-to-r from-brand-deep via-brand to-sky-400 bg-clip-text text-transparent">{profile.name}</span>
           </h1>
-          <p className="mt-4 font-display text-xl font-medium text-slate-900 dark:text-white sm:text-2xl">{profile.role}</p>
+          <p className="mt-4 font-display text-xl font-medium text-slate-900 dark:text-white sm:text-2xl">{profile.title}</p>
+          <p className="mt-2 font-display text-lg font-medium text-slate-700 dark:text-slate-300">
+            Founder of{' '}
+            <span className="bg-gradient-to-r from-brand-deep via-brand to-sky-400 bg-clip-text font-semibold text-transparent">{profile.studio}</span>
+          </p>
           <p className="mt-5 max-w-xl text-lg text-slate-600 dark:text-slate-400">{profile.headline}</p>
           <p className="mt-3 max-w-xl text-slate-600 dark:text-slate-400">{profile.intro}</p>
 
@@ -112,7 +116,7 @@ export function Hero() {
             <div className="ring-spin absolute inset-0 rounded-full" aria-hidden />
             <div className="absolute inset-1.5 flex items-center justify-center overflow-hidden rounded-full bg-slate-100 dark:bg-ink-soft">
               {isSet(profile.photo) ? (
-                <img src={profile.photo} alt={`${profile.studio} founder`} className="h-full w-full object-cover" />
+                <img src={profile.photo} alt={`${profile.name}, founder of ${profile.studio}`} className="h-full w-full object-cover" />
               ) : (
                 <span className="font-display text-7xl font-bold text-slate-900 dark:text-white sm:text-8xl">{profile.initials}</span>
               )}
