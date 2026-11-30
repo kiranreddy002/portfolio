@@ -41,6 +41,12 @@ export const contact = {
   phoneDisplay: '+91 70328 10757',
 };
 
+/** The message already typed in when a visitor opens WhatsApp or email from the site. */
+export const enquiryMessage = "Hi Webworks Digital, I'd like to start a website project. Here's what I need:";
+
+/** WhatsApp chat with the enquiry message filled in (null until a phone number is set). */
+export const whatsappStart = isSet(contact.phone) ? `https://wa.me/${contact.phone}?text=${encodeURIComponent(enquiryMessage)}` : null;
+
 /** Profiles shown in the Contact section. Leave '[...]' to hide one. */
 export const links = {
   github: 'https://github.com/kiranreddy002',

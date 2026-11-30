@@ -1,6 +1,7 @@
 import { ArrowRight, ChevronsDown, Download, MapPin } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { isSet, profile } from '@/data/profile';
+import { isSet, profile, whatsappStart } from '@/data/profile';
+import { WhatsAppIcon } from './BrandIcons';
 
 /** A little code card beside the photo – a developer's way of saying hello. */
 function CodeCard() {
@@ -83,9 +84,15 @@ export function Hero() {
             <a href="#work" className="btn-primary">
               See my work <ArrowRight className="h-4 w-4" />
             </a>
-            <a href="#contact" className="btn-ghost">
-              Contact me
-            </a>
+            {whatsappStart ? (
+              <a href={whatsappStart} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+                <WhatsAppIcon className="h-4 w-4" /> Contact me
+              </a>
+            ) : (
+              <a href="#contact" className="btn-ghost">
+                Contact me
+              </a>
+            )}
             {isSet(profile.resume) && (
               <a href={profile.resume} download className="btn-ghost">
                 <Download className="h-4 w-4" /> Download CV

@@ -1,6 +1,6 @@
 import { Code2, Mail, Phone, Trophy } from 'lucide-react';
 import type { ComponentType } from 'react';
-import { contact, isSet, links } from '@/data/profile';
+import { contact, enquiryMessage, isSet, links, whatsappStart } from '@/data/profile';
 import { GitHubIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from './BrandIcons';
 import { motionForColumn, Reveal } from './Reveal';
 
@@ -29,10 +29,8 @@ export function Contact() {
 
   // Both open in the browser (or the app on phones). A plain mailto: link does nothing on
   // computers without an email app set up, so email goes through Gmail's compose page.
-  const enquiry = "Hi Webworks Digital, I'd like to start a website project. Here's what I need:";
-  const whatsappStart = isSet(contact.phone) ? `https://wa.me/${contact.phone}?text=${encodeURIComponent(enquiry)}` : null;
   const emailStart = isSet(contact.email)
-    ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contact.email)}&su=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(enquiry + '\n\n')}`
+    ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contact.email)}&su=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(enquiryMessage + '\n\n')}`
     : null;
 
   return (
