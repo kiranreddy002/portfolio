@@ -13,13 +13,16 @@ export const isSet = (v?: string | null): v is string => !!v && !v.trim().starts
 
 export const profile = {
   name: 'Kiran Reddy',
-  /** Studio / brand name: shown in the menu bar and footer, and used for the credit on client sites. */
-  studio: 'Kiran Reddy Studio',
-  initials: 'KR',
-  role: 'Full-Stack Developer & UI/UX Designer',
-  headline: 'I build websites that look great and bring in real enquiries.',
+  /** Brand name: shown in the menu bar and footer, and used for the credit on client sites. */
+  studio: 'Webworks Digital',
+  /** The menu-bar logo text in two colours: [plain part, coloured part], shown with a space between. */
+  wordmark: ['Webworks', 'Digital'],
+  initials: 'WD',
+  role: 'Websites & Digital Marketing',
+  headline: 'Websites and marketing that bring in real enquiries.',
   intro:
-    'I design and build complete websites end to end – the look and feel, the frontend, the backend, the admin panel and the launch. ' +
+    'I design and build complete websites end to end – the look and feel, the frontend, the backend, the admin panel and the launch – ' +
+    'and then help you get found with SEO and social media. ' +
     'My latest project is a full website for Green Card Overseas, a study-abroad consultancy, with an animated scroll journey, lead forms and an admin dashboard.',
   location: 'Hyderabad, India',
   /** Your photo: put the file in the public/ folder, e.g. public/me.jpg, then write '/me.jpg' here. */
@@ -52,12 +55,14 @@ export const services = [
   { icon: 'globe', title: 'Business websites', text: 'Fast, mobile-first sites for shops, clinics, consultancies and startups – built to turn visitors into enquiries.' },
   { icon: 'layout', title: 'Landing pages & redesigns', text: 'Modern, animated pages that load quickly, rank well on Google and make your brand look premium.' },
   { icon: 'database', title: 'Admin panels & backends', text: 'Lead management, content editing and dashboards, so you can run your site without a developer.' },
+  { icon: 'megaphone', title: 'Digital marketing', text: 'SEO, social media and Meta ads that bring the right people to your site – and turn them into customers.' },
 ] as const;
 
 export const skillGroups = [
   { title: 'Frontend & design', items: ['UI/UX design', 'Next.js', 'React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML & CSS', 'Framer Motion', 'Canvas animation'] },
   { title: 'Backend', items: ['Python', 'FastAPI', 'REST APIs', 'SQL databases', 'Authentication', 'Admin dashboards'] },
-  { title: 'Tools & delivery', items: ['Git & GitHub', 'Playwright testing', 'Vercel', 'Render', 'SEO basics', 'Responsive design'] },
+  { title: 'Tools & delivery', items: ['Git & GitHub', 'Playwright testing', 'Vercel', 'Render', 'Responsive design', 'Google Analytics'] },
+  { title: 'Digital marketing', items: ['SEO', 'Meta Ads (Facebook & Instagram)', 'Instagram marketing', 'Content & social media posts', 'WhatsApp marketing'] },
 ];
 
 export interface Project {
@@ -87,7 +92,7 @@ export const projects: Project[] = [
     ],
     tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'Python'],
     image: '/projects/greencard.jpg',
-    live: 'https://greencardoverseas-dun.vercel.app/',
+    live: 'https://www.greencardstudyabroad.com/',
     code: '',
     featured: true,
   },
@@ -108,16 +113,6 @@ export const projects: Project[] = [
     code: '',
     featured: true,
   },
-  {
-    title: 'Calculator',
-    kind: 'Personal project',
-    description: 'A clean in-browser calculator for everyday sums – my first project on GitHub.',
-    highlights: ['Add, subtract, multiply and divide with decimals', 'Plain HTML, CSS and JavaScript – no libraries'],
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    image: '',
-    live: '[CALCULATOR LIVE LINK]',
-    code: 'https://github.com/kiranreddy002/CalculatorByKiranReddy',
-  },
 ];
 
 /** Work history and education, newest first. Entries whose title is still '[...]' are hidden. */
@@ -130,7 +125,7 @@ export const experience = [
   },
   {
     title: 'Freelance Full-Stack Web Developer',
-    place: 'Kiran Reddy Studio',
+    place: 'Webworks Digital',
     period: '2025 – Present',
     points: [
       'Built and launched client websites end to end – Green Card Overseas and TravOWL: design, frontend, backend, admin panel, testing and deployment.',

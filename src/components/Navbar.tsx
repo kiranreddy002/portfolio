@@ -74,8 +74,14 @@ export function Navbar() {
     >
       <div className="container-x flex h-16 items-center justify-between">
         <a href="#home" className="flex items-center gap-2.5 font-display text-lg font-bold text-slate-900 dark:text-white" onClick={() => setOpen(false)}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-sm text-brand dark:bg-brand dark:text-ink">{profile.initials}</span>
-          {profile.studio}
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-sm font-extrabold tracking-tight text-brand dark:bg-brand dark:text-ink">
+            {profile.initials}
+          </span>
+          {/* Two-tone wordmark: "Webworks" in the text colour, "Digital" in the brand colour. */}
+          <span>
+            {profile.wordmark[0]}{' '}
+            <span className="text-brand-deep dark:text-brand">{profile.wordmark[1]}</span>
+          </span>
         </a>
 
         <nav aria-label="Main" className="hidden md:block">

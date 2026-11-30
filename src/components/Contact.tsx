@@ -27,7 +27,13 @@ export function Contact() {
     if (isSet(links[key])) items.push({ label, value: handle(links[key]), href: links[key], Icon, external: true });
   }
 
-  const primary = isSet(contact.email) ? `mailto:${contact.email}?subject=${encodeURIComponent('Website enquiry')}` : isSet(contact.phone) ? `https://wa.me/${contact.phone}` : null;
+  // Both open in the browser (or the app on phones). A plain mailto: link does nothing on
+  // computers without an email app set up, so email goes through Gmail's compose page.
+  const enquiry = "Hi Webworks Digital, I'd like to start a website project. Here's what I need:";
+  const whatsappStart = isSet(contact.phone) ? `https://wa.me/${contact.phone}?text=${encodeURIComponent(enquiry)}` : null;
+  const emailStart = isSet(contact.email)
+    ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contact.email)}&su=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(enquiry + '\n\n')}`
+    : null;
 
   return (
     <section id="contact" className="section bg-white dark:bg-ink-soft/40">
@@ -37,10 +43,24 @@ export function Contact() {
           <p className="eyebrow relative justify-center !text-brand">Contact</p>
           <h2 className="relative mx-auto mt-3 max-w-2xl text-3xl font-bold tracking-tight !text-white sm:text-5xl">Have a website in mind? Let&apos;s build it.</h2>
           <p className="relative mx-auto mt-4 max-w-xl text-slate-400">Tell me about your business and what you need – I&apos;ll reply with ideas, a timeline and a quote.</p>
-          {primary && (
-            <a href={primary} target={primary.startsWith('https') ? '_blank' : undefined} rel="noopener noreferrer" className="btn-primary relative mt-8 px-8 py-4 text-base">
-              Start a project
-            </a>
+          {(whatsappStart || emailStart) && (
+            <div className="relative mt-8 flex flex-wrap justify-center gap-4">
+              {whatsappStart && (
+                <a href={whatsappStart} target="_blank" rel="noopener noreferrer" className="btn-primary px-8 py-4 text-base">
+                  <WhatsAppIcon className="h-5 w-5" /> Start on WhatsApp
+                </a>
+              )}
+              {emailStart && (
+                <a
+                  href={emailStart}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost !border-white/25 px-8 py-4 text-base !text-white hover:!border-brand hover:!text-brand"
+                >
+                  <Mail className="h-5 w-5" /> Send an email
+                </a>
+              )}
+            </div>
           )}
         </Reveal>
 
