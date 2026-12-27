@@ -47,3 +47,15 @@
   html { scroll-behavior: auto; }
   .ring-spin, .float, .blink, .nudge { animation: none; }
 }
+
+/* Opening intro screen (components/Intro.tsx). */
+.intro { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; background: #0b1020; animation: intro-out 0.8s cubic-bezier(0.76, 0, 0.24, 1) 1.45s forwards; }
+.intro-l { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.intro-l > span { display: inline-block; transform: translateY(110%); animation: intro-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+.intro-bar { transform: scaleX(0); animation: intro-bar 1s cubic-bezier(0.65, 0, 0.35, 1) 0.35s forwards; }
+.intro-tag { opacity: 0; animation: intro-fade 0.6s ease 0.7s forwards; }
+@keyframes intro-up { to { transform: none; } }
+@keyframes intro-out { to { clip-path: inset(0 0 100% 0); } }
+@keyframes intro-bar { to { transform: scaleX(1); } }
+@keyframes intro-fade { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }
