@@ -46,14 +46,15 @@ function Details({ p }: { p: Project }) {
 }
 
 export function Work() {
+  if (projects.length === 0) return null;
   const featured = projects.filter((p) => p.featured);
   const others = projects.filter((p) => !p.featured);
   return (
     <section id="work" className="section bg-white dark:bg-ink-soft/40">
       <div className="container-x">
         <Reveal>
-          <p className="eyebrow">Work</p>
-          <h2 className="heading">Selected projects</h2>
+          <p className="eyebrow">Projects</p>
+          <h2 className="heading">Projects I&apos;ve built</h2>
         </Reveal>
 
         <div className="mt-12 space-y-8">

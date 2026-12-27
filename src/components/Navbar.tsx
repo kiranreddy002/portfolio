@@ -1,12 +1,12 @@
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { profile } from '@/data/profile';
+import { profile, projects } from '@/data/profile';
 
 const NAV = [
   { id: 'home', label: 'Home' },
   { id: 'skills', label: 'Skills' },
-  { id: 'work', label: 'Work' },
   { id: 'experience', label: 'Experience' },
+  ...(projects.length ? [{ id: 'work', label: 'Projects' }] : []),
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -38,6 +38,20 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('home');
+  // The name in the menu bar only appears once the big "Hi, I'm …" heading has scrolled away.
+  const [showName, setShowName] = useState(false);
+
+  useEffect(() => {
+    const heading = document.querySelector('#home h1');
+    if (!heading) {
+      setShowName(true);
+      return;
+    }
+    const io = new IntersectionObserver(([e]) => setShowName(!e.isIntersecting), { rootMargin: '-72px 0px 0px 0px' });
+    io.observe(heading);
+    return () => io.disconnect();
+  }, []);
+  const nameVisible = showName || open;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -73,15 +87,16 @@ export function Navbar() {
       }`}
     >
       <div className="container-x flex h-16 items-center justify-between">
-        <a href="#home" className="flex items-center gap-2.5 font-display text-lg font-bold text-slate-900 dark:text-white" onClick={() => setOpen(false)}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-sm font-extrabold tracking-tight text-brand dark:bg-brand dark:text-ink">
-            {profile.initials}
-          </span>
-          {/* Two-tone wordmark: "Webworks" in the text colour, "Digital" in the brand colour. */}
-          <span>
-            {profile.wordmark[0]}{' '}
-            <span className="text-brand-deep dark:text-brand">{profile.wordmark[1]}</span>
-          </span>
+        <a
+          href="#home"
+          aria-hidden={!nameVisible}
+          tabIndex={nameVisible ? undefined : -1}
+          className={`flex items-center gap-2.5 font-display text-lg font-bold text-slate-900 transition duration-500 dark:text-white ${
+            nameVisible ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'
+          }`}
+          onClick={() => setOpen(false)}
+        >
+          <span>{profile.name}</span>
         </a>
 
         <nav aria-label="Main" className="hidden md:block">

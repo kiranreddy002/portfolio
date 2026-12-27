@@ -1,7 +1,7 @@
-import { ArrowRight, ChevronsDown, Download, MapPin } from 'lucide-react';
+import { ArrowRight, Download, MapPin } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { isSet, profile, whatsappStart } from '@/data/profile';
-import { WhatsAppIcon } from './BrandIcons';
+import { isSet, links, profile, projects } from '@/data/profile';
+import { LinkedInIcon } from './BrandIcons';
 
 /** A little code card beside the photo – a developer's way of saying hello. */
 function CodeCard() {
@@ -64,37 +64,32 @@ export function Hero() {
 
       <div ref={ref} className="container-x relative grid origin-top items-center gap-16 will-change-transform lg:grid-cols-[1.15fr_0.85fr]">
         <div>
-          {profile.available && (
+          {isSet(profile.currently) && (
             <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-300">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              Available for freelance work
+              {profile.currently}
             </p>
           )}
           <h1 className="text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
             Hi, I&apos;m <span className="bg-gradient-to-r from-brand-deep via-brand to-sky-400 bg-clip-text text-transparent">{profile.name}</span>
           </h1>
           <p className="mt-4 font-display text-xl font-medium text-slate-900 dark:text-white sm:text-2xl">{profile.title}</p>
-          <p className="mt-2 font-display text-lg font-medium text-slate-700 dark:text-slate-300">
-            Founder of{' '}
-            <span className="bg-gradient-to-r from-brand-deep via-brand to-sky-400 bg-clip-text font-semibold text-transparent">{profile.studio}</span>
-          </p>
           <p className="mt-5 max-w-xl text-lg text-slate-600 dark:text-slate-400">{profile.headline}</p>
           <p className="mt-3 max-w-xl text-slate-600 dark:text-slate-400">{profile.intro}</p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#work" className="btn-primary">
-              See my work <ArrowRight className="h-4 w-4" />
+            <a href={projects.length ? '#work' : '#experience'} className="btn-primary">
+              {projects.length ? 'View projects' : 'View experience'} <ArrowRight className="h-4 w-4" />
             </a>
-            {whatsappStart ? (
-              <a href={whatsappStart} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-                <WhatsAppIcon className="h-4 w-4" /> Contact me
-              </a>
-            ) : (
-              <a href="#contact" className="btn-ghost">
-                Contact me
+            <a href="#contact" className="btn-ghost">
+              Get in touch
+            </a>
+            {isSet(links.linkedin) && (
+              <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+                <LinkedInIcon className="h-4 w-4" /> LinkedIn
               </a>
             )}
             {isSet(profile.resume) && (
@@ -116,7 +111,7 @@ export function Hero() {
             <div className="ring-spin absolute inset-0 rounded-full" aria-hidden />
             <div className="absolute inset-1.5 flex items-center justify-center overflow-hidden rounded-full bg-slate-100 dark:bg-ink-soft">
               {isSet(profile.photo) ? (
-                <img src={profile.photo} alt={`${profile.name}, founder of ${profile.studio}`} className="h-full w-full object-cover" />
+                <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
               ) : (
                 <span className="font-display text-7xl font-bold text-slate-900 dark:text-white sm:text-8xl">{profile.initials}</span>
               )}
@@ -125,10 +120,6 @@ export function Hero() {
           <CodeCard />
         </div>
       </div>
-      <a href="#skills" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-medium uppercase tracking-[0.2em] text-slate-500 transition hover:text-brand-deep dark:text-slate-400 dark:hover:text-brand sm:flex">
-        Scroll to explore
-        <ChevronsDown className="nudge h-5 w-5" />
-      </a>
     </section>
   );
 }

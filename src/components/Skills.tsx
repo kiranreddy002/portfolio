@@ -10,9 +10,9 @@ export function Skills() {
       <div className="container-x">
         <Reveal>
           <p className="eyebrow">Skills</p>
-          <h2 className="heading">What I build and grow with</h2>
+          <h2 className="heading">What I work with</h2>
           <p className="mt-4 max-w-2xl text-slate-600 dark:text-slate-400">
-            One team from design to launch to marketing – so your website and the people it brings in all work together.
+            From designing the interface to building the API and shipping it – the tools I use every day.
           </p>
         </Reveal>
 
