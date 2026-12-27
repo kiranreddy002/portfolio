@@ -1,6 +1,6 @@
-# Kiran Reddy Studio – Portfolio
+# Webworks Digital – Portfolio
 
-The portfolio website of Kiran Reddy Studio: who I am, what I build, my projects and how to reach me.
+The portfolio website of Webworks Digital: who I am, what I build, my projects and how to reach me.
 
 **Built with:** React, TypeScript, Vite, Tailwind CSS · light and dark themes · mobile-first.
 
@@ -9,7 +9,7 @@ The portfolio website of Kiran Reddy Studio: who I am, what I build, my projects
 - **Home** – introduction and "available for freelance work"
 - **What I do** – the kinds of websites I build
 - **Skills** – frontend, backend, tools and delivery
-- **Work** – selected projects (Green Card Overseas, Calculator)
+- **Work** – selected projects (Green Card Overseas, TravOWL)
 - **Experience** – my journey so far
 - **Contact** – email, phone/WhatsApp and profiles
 

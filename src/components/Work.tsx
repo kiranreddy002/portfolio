@@ -1,7 +1,7 @@
 import { ArrowUpRight, Check } from 'lucide-react';
 import { isSet, projects, type Project } from '@/data/profile';
 import { GitHubIcon } from './BrandIcons';
-import { Reveal } from './Reveal';
+import { motionForColumn, Reveal } from './Reveal';
 
 function Links({ p }: { p: Project }) {
   return (
@@ -46,19 +46,20 @@ function Details({ p }: { p: Project }) {
 }
 
 export function Work() {
+  if (projects.length === 0) return null;
   const featured = projects.filter((p) => p.featured);
   const others = projects.filter((p) => !p.featured);
   return (
     <section id="work" className="section bg-white dark:bg-ink-soft/40">
       <div className="container-x">
         <Reveal>
-          <p className="eyebrow">Work</p>
-          <h2 className="heading">Selected projects</h2>
+          <p className="eyebrow">Projects</p>
+          <h2 className="heading">Projects I&apos;ve built</h2>
         </Reveal>
 
         <div className="mt-12 space-y-8">
-          {featured.map((p) => (
-            <Reveal key={p.title} className="card grid overflow-hidden lg:grid-cols-2">
+          {featured.map((p, i) => (
+            <Reveal key={p.title} motion={i % 2 ? 'right' : 'left'} className="card grid overflow-hidden lg:grid-cols-2">
               {p.image && (
                 <div className="relative self-center overflow-hidden border-b border-slate-200 bg-slate-100 dark:border-ink-line dark:bg-ink lg:border-b-0 lg:border-r">
                   {/* Browser frame around the screenshot */}
@@ -79,7 +80,7 @@ export function Work() {
           {others.length > 0 && (
             <div className="grid gap-8 md:grid-cols-2">
               {others.map((p, i) => (
-                <Reveal key={p.title} delay={i * 100} className="card p-7 sm:p-8">
+                <Reveal key={p.title} motion={motionForColumn(i, 2)} className="card p-7 sm:p-8">
                   <Details p={p} />
                 </Reveal>
               ))}
